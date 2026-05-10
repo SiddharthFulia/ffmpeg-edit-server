@@ -1,0 +1,41 @@
+# dependencies
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# build output
+dist/
+*.tsbuildinfo
+
+# data + uploads + render output
+data/
+uploads/
+outputs/
+tmp/
+
+# env
+.env
+.env.local
+.env.*.local
+
+# editor + os
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# test coverage
+coverage/
+.nyc_output/
+
+# misc
+*.tmp
+*.bak
