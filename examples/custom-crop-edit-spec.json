@@ -1,0 +1,17 @@
+{
+  "title": "Custom pixel-exact crop",
+  "segments": [
+    { "file": "wide.mp4", "mode": "keep", "start": 0, "end": 8 }
+  ],
+  "crop": {
+    "w": 1080,
+    "h": 1080,
+    "x": 420,
+    "y": 0
+  },
+  "encoder": {
+    "preset": "fast",
+    "crf": 19,
+    "fps": 30
+  }
+}

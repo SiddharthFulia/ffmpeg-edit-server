@@ -1,0 +1,22 @@
+{
+  "title": "Three clips, vertical, music ducked",
+  "tag": "demo",
+  "segments": [
+    { "file": "intro.mp4", "mode": "keep",   "start": 0, "end": 4 },
+    { "file": "body.mp4",  "mode": "remove", "start": 12, "end": 18 },
+    { "file": "outro.mp4", "mode": "keep",   "start": 1, "end": 6 }
+  ],
+  "aspect": "9:16",
+  "music": {
+    "file": "bed.mp3",
+    "volume": 0.55,
+    "duck": 0.6,
+    "loop": true
+  },
+  "encoder": {
+    "preset": "veryfast",
+    "crf": 21,
+    "fps": 30,
+    "audioBitrateKbps": 160
+  }
+}
