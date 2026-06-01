@@ -16,41 +16,49 @@ function ensureDir(dir: string): void {
 ensureDir(OUTPUT_DIR);
 ensureDir(POSTER_DIR);
 
+type FileParams = { file: string };
+
 export const libraryRouter = Router();
 
 libraryRouter.get('/library', (_req: Request, res: Response) => {
   res.json({ items: listLibrary(OUTPUT_DIR) });
 });
 
-libraryRouter.get('/library/info/:file', (req: Request, res: Response, next: NextFunction) => {
-  try {
-    const detail = getItem(OUTPUT_DIR, req.params.file);
-    if (!detail) {
-      res.status(404).json({ error: 'not found' });
-      return;
+libraryRouter.get(
+  '/library/info/:file',
+  (req: Request<FileParams>, res: Response, next: NextFunction) => {
+    try {
+      const detail = getItem(OUTPUT_DIR, req.params.file);
+      if (!detail) {
+        res.status(404).json({ error: 'not found' });
+        return;
+      }
+      res.json(detail);
+    } catch (err) {
+      next(err);
     }
-    res.json(detail);
-  } catch (err) {
-    next(err);
-  }
-});
+  },
+);
 
-libraryRouter.get('/library/file/:file', (req: Request, res: Response, next: NextFunction) => {
-  try {
-    const abs = safeJoin(OUTPUT_DIR, req.params.file);
-    if (!fs.existsSync(abs)) {
-      res.status(404).json({ error: 'not found' });
-      return;
+libraryRouter.get(
+  '/library/file/:file',
+  (req: Request<FileParams>, res: Response, next: NextFunction) => {
+    try {
+      const abs = safeJoin(OUTPUT_DIR, req.params.file);
+      if (!fs.existsSync(abs)) {
+        res.status(404).json({ error: 'not found' });
+        return;
+      }
+      streamFileWithRange(abs, req, res);
+    } catch (err) {
+      next(err);
     }
-    streamFileWithRange(abs, req, res);
-  } catch (err) {
-    next(err);
-  }
-});
+  },
+);
 
 libraryRouter.get(
   '/library/poster/:file',
-  async (req: Request, res: Response, next: NextFunction) => {
+  async (req: Request<FileParams>, res: Response, next: NextFunction) => {
     try {
       const abs = safeJoin(OUTPUT_DIR, req.params.file);
       if (!fs.existsSync(abs)) {
@@ -65,7 +73,7 @@ libraryRouter.get(
   },
 );
 
-libraryRouter.delete('/library/:file', (req: Request, res: Response) => {
+libraryRouter.delete('/library/:file', (req: Request<FileParams>, res: Response) => {
   const hasAuth = !!req.hasAuth;
   const result = deleteItem(OUTPUT_DIR, req.params.file, hasAuth);
   if (!result.ok) {
